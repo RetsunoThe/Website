@@ -1,25 +1,37 @@
-function ListGroup()
+import { useState } from "react";
+
+interface Props{
+    items: string[];
+    heading: string;
+    onSelectItem: (item: string) => void;
+}
+
+function ListGroup({items, heading, onSelectItem}: Props)
 {
 
-    const items = [
-        'Portuguese',
-        'English',
-        'French',
-        'Japanese'
-    ]
+
+
+    const [selectedIndex, setSelectedIndex] = useState(-1);
 
 
     const getMessage = () => {
 
-        return (items.length === 4) ? <p>No Item Found</p> : null;
+        return (items.length === 5) && <p>No Item Found</p>;
+        // return (items.length === 4) ? <p>No Item Found</p> : null;
     }
 
     return <>
-        <h1>Renee</h1>
+        <h1>{heading}</h1>
         <h1>{getMessage()}</h1>
         
         <ul className="list-group">
-            {items.map(  (item)   =>   (<li key ={item} className="list-group-item">{item}</li>)  )}
+            
+            {items.map(  (item, index)   =>   (<li 
+            key ={item} 
+            onClick={() => {setSelectedIndex(index); onSelectItem(item);}} 
+            className={selectedIndex === index ? "list-group-item active" : "list-group-item"}>
+                {item}</li>)  
+            )}
         </ul>  
 
     </>
